@@ -24,16 +24,23 @@ function Aves() {
     }
 
     async function guardarAve(event) {
-
+        event.preventDefault();
+        await fetch("http://localhost:3000/api/aves", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ especie, nombre, estado }),
+        });
     }
 
     return (
         <div>
             <h1>Crear Aves</h1>
             <form onSubmit={guardarAve}>
-                <input type="text" placeholder="Especie" />
-                <input type="text" placeholder="Nombre" />
-                <input type="text" placeholder="Estado" />
+                <input type="text" placeholder="Especie" onChange={(event)=> setEspecie(event.target.value)}/>
+                <input type="text" placeholder="Nombre" onChange={(event)=> setNombre(event.target.value)} />
+                <input type="text" placeholder="Estado" onChange={(event)=> setEstado(event.target.value)} />
                 <button type="submit">Crear</button>
             </form>
             <h1>Listar Aves</h1>

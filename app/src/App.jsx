@@ -1,4 +1,4 @@
-import Aves from './components/Aves';
+import Aves from './Aves';
 
 function App() {
   return (
